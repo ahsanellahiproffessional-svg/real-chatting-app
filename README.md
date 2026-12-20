@@ -1,64 +1,66 @@
-# Real Internet Chatting App
-
-WhatsApp jaisi real-time chatting app jismein internet se asal users aa kar
-ek dusre se chat kar sakte hain. Python, FastAPI aur WebSocket se bani hai.
-
-## Features
-
-- Naam aur room code se join karo — koi signup nahi
-- Ek hi room code wale users ek dusre se live chat karte hain
-- Online users ki list
-- "Likh raha hai..." typing indicator
-- Purane messages ki history (SQLite database mein save)
-- Share link copy karke dost ko bhejo, woh seedha tumhare room mein aayega
-- Mobile aur computer dono par chalti hai
-
-## Apne computer par chalao (VS Code)
-
-1. Is folder ko VS Code mein kholo.
-2. Terminal mein ye commands chalao:
-
-```bash
-pip install -r requirements.txt
-uvicorn main:app --reload
-```
-
-3. Browser mein `http://127.0.0.1:8000` kholo.
-4. Test karne ke liye wahi link dusre browser tab ya dusre browser mein kholo,
-   dusra naam likho, lekin room code wahi rakho. Dono taraf se message bhejo.
-
-## Internet par live karo (Render)
-
-App ko internet par lane ke liye usay ek server par deploy karna hoga.
-Render ka free plan is ke liye kaafi hai:
-
-1. Is folder ko GitHub par ek nayi repository mein push karo.
-2. [render.com](https://render.com) par account banao aur GitHub connect karo.
-3. **New → Web Service** choose karo aur apni repository select karo.
-4. Render `render.yaml` file ko khud parh lega. Agar manually poochhe to:
-   - Build command: `pip install -r requirements.txt`
-   - Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-5. Deploy complete honay par tumhein ek public link milega,
-   masalan `https://real-chatting-app.onrender.com`.
-6. Woh link doston ko bhejo. Jo bhi link kholega, naam aur room code
-   likh kar tumhari chat mein shamil ho jayega.
-
-Note: Free plan par server kuch dair istemal na ho to so jata hai, is liye
-pehla user aanay par link khulne mein thodi dair lag sakti hai. SQLite
-database bhi free plan par restart ke baad saaf ho sakta hai, yani purane
-messages hamesha ke liye save nahi rehte. Ye seekhne aur portfolio ke liye
-theek hai; asal product ke liye PostgreSQL jaisi permanent database lagegi.
-
-## Code kaise kaam karta hai
-
-- `main.py` mein poori app hai: server bhi, chat page bhi.
-- Jab user join karta hai, browser `/ws/{room}` par WebSocket connection
-  banata hai.
-- Server har room ke online users yaad rakhta hai.
-- Ek user message bhejta hai to server usay database mein save karke
-  usi room ke tamam users ko foran bhej deta hai. Yehi real-time chat hai.
-
-Interview mein ye project is tarah explain karo: "Maine FastAPI aur
-WebSocket se ek real-time multi-user chat app banayi hai jismein rooms,
-online presence, typing indicators aur message history hai, aur usay
-Render par deploy karke public link se users join kar sakte hain."
+Real-Time Chat Application
+A real-time, multi-user chat application built with Python, FastAPI, and WebSockets. Users can join a public chat lobby from anywhere on the internet and exchange messages instantly — no account or sign-up required.
+Features
+Instant access — join with just a display name; no registration or room code
+Public lobby — every new user enters one shared chat room
+Real-time messaging — messages are delivered instantly over WebSockets
+Online presence — see who is currently online
+Typing indicators — know when another user is typing
+Message history — recent messages are stored in SQLite and loaded on join
+Shareable link — copy the app link and invite anyone to the chat
+Responsive design — works on both mobile and desktop browsers
+Basic abuse protection — message length limits and per-user rate limiting
+Tech Stack
+Layer
+Technology
+Backend
+Python, FastAPI
+Real-time communication
+WebSockets
+Database
+SQLite
+Frontend
+HTML, CSS, JavaScript
+Deployment
+Render
+Getting Started
+Prerequisites
+Python 3.10 or later
+Run Locally
+Clone the repository and open the project folder:
+   git clone <repository-url>
+   cd real-chatting-app
+Install the dependencies:
+   pip install -r requirements.txt
+Start the development server:
+   uvicorn main:app --reload
+Open http://127.0.0.1:8000 in your browser.
+To test the multi-user experience locally, open the same address in a second browser tab, join with a different name, and send messages from both tabs. Both users will appear in the public lobby and receive each other's messages in real time.
+Deployment
+This project includes a render.yaml blueprint for one-click deployment on Render:
+Push this repository to GitHub.
+Sign in to Render and connect your GitHub account.
+Select New → Blueprint and choose this repository.
+Confirm the service name and the Free plan, then deploy.
+Once the service is live, Render provides a public URL such as https://real-chatting-app.onrender.com. Share this link with anyone to invite them to the chat.
+Note: On Render's free plan, the service sleeps after a period of inactivity, so the first visit may take about a minute to load. The SQLite database is also stored on ephemeral disk and may reset when the service restarts. For a production deployment, use a persistent database such as PostgreSQL.
+How It Works
+A user opens the app and enters a display name.
+The browser establishes a WebSocket connection to /ws/public-lobby.
+The server registers the user, sends the recent message history, and notifies other users.
+When a user sends a message, the server saves it to the database and broadcasts it to every connected user in the lobby.
+Typing events and join/leave notifications are broadcast the same way, keeping every client in sync.
+Private rooms are also supported: append ?room=<room-name> to the URL to create a separate chat room.
+Project Structure
+real-chatting-app/
+├── main.py            # FastAPI server, WebSocket logic, and chat page
+├── requirements.txt   # Python dependencies
+├── render.yaml        # Render deployment blueprint
+└── README.md
+Roadmap
+User accounts and authentication
+Private one-to-one conversations
+Message reporting and moderation tools
+PostgreSQL for persistent message storage
+Push notifications
+Android app via Trusted Web Activity (TWA) for Google Play

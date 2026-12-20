@@ -1,6 +1,8 @@
 Real-Time Chat Application
+
 A real-time, multi-user chat application built with Python, FastAPI, and WebSockets. Users can join a public chat lobby from anywhere on the internet and exchange messages instantly — no account or sign-up required.
 Features
+
 Instant access — join with just a display name; no registration or room code
 Public lobby — every new user enters one shared chat room
 Real-time messaging — messages are delivered instantly over WebSockets
